@@ -11,6 +11,9 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "tsx --test scripts/test-unit.ts",
+    "test:e2e": "tsx --test scripts/test-e2e.ts",
     "smoke": "tsx scripts/smoke-test.ts",
     "smoke:weather": "tsx scripts/smoke-test-weather.ts",
     "smoke:restaurants": "tsx scripts/smoke-test-restaurants.ts",
@@ -22,7 +25,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.687.0",
-    "@modelcontextprotocol/sdk": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
     "express-rate-limit": "^8.7.0",
